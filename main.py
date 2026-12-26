@@ -4,16 +4,19 @@ Deterministic, long-only, no clock/random/network. Every 6 hourly bars
 (plus an early look at bar 3) each symbol is scored on its 18-bar return
 and its position versus a 36-bar EMA of closes:
 
-- eligible: 18-bar return > 0 and close at/above the EMA36
-  (a held symbol keeps eligibility while its 18-bar return stays
-  above -1% and its close stays within 0.5% under the EMA36,
-  a hysteresis band that cuts whipsaw exits);
+- eligible: 18-bar return > 1% and close at least 0.2% above the
+  EMA36, so entries need confirmed momentum, not just a green tick
+  (a held symbol keeps eligibility only while its 18-bar return
+  stays at/above 0 and its close stays at/above the EMA36: no
+  hysteresis band below the trend, exits are fast, and the stricter
+  entry bar is what keeps that from whipsawing);
 - breadth regime: with 5+ eligible symbols the book holds all of them
   at 14% of equity each (near-full deployment in a broad uptrend,
   which is what beating equal-weight buy-and-hold requires);
 - weak breadth: only the top-2 eligible by 18-bar return are held,
-  at 15% of equity each, the rest in cash (capital preservation in
-  the down/chop regime the dev window shows).
+  at 5% of equity each as probes, the rest in cash (capital
+  preservation in the down/chop regime the dev window shows, while
+  still participating if a narrow move broadens).
 
 Positions are opened once at target weight and not topped up; a symbol
 leaving the target set is sold in full. Buys in one reply never exceed
@@ -37,9 +40,11 @@ EARLY_BAR = 3        # first decision, on partial history
 STRONG_BREADTH = 5   # eligible count that flips to broad deployment
 WEAK_HOLD = 2        # symbols held under weak breadth
 W_STRONG = 14        # % of equity per symbol, strong breadth
-W_WEAK = 15          # % of equity per symbol, weak breadth
-EXIT_RETURN = -0.01  # held-symbol hysteresis floor on the 18-bar return
-EMA_BAND = 0.995     # held-symbol hysteresis band under the EMA
+W_WEAK = 5           # % of equity per symbol, weak breadth (probe size)
+ENTRY_RETURN = 0.01  # minimum 18-bar return for a new entry
+ENTRY_EMA_MULT = 1.002  # close must clear the EMA by this factor to enter
+EXIT_RETURN = 0      # held-symbol floor on the 18-bar return
+EMA_BAND = 1.0       # held symbol must stay at/above the EMA (no band)
 MAX_SLIPPAGE_BPS = 300
 
 history = {}         # symbol -> [closes in arrival order]
@@ -67,7 +72,7 @@ def eligible_scores():
         trend = ema(closes, EMA_SPAN)
         if symbol in held and ret >= EXIT_RETURN and closes[-1] >= trend * EMA_BAND:
             scores[symbol] = ret
-        elif ret > 0 and closes[-1] >= trend:
+        elif ret > ENTRY_RETURN and closes[-1] >= trend * ENTRY_EMA_MULT:
             scores[symbol] = ret
     return scores
 
