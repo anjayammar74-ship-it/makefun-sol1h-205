@@ -1,8 +1,8 @@
 # Breadth-Gated Momentum Rotation — Solana 1H Bar Paper Sprint
 
 [![make.fun](https://make.fun/badge/u-bryanphan-solana-1h-bar-paper-00ada55c.svg)](https://make.fun/bounty/u-bryanphan-solana-1h-bar-paper-00ada55c)
-[![rank](https://make.fun/badge/rank/anjayammar74-ship-it/makefun-sol1h-205.svg)](https://make.fun/bounty/u-bryanphan-solana-1h-bar-paper-00ada55c)
-[![reward](https://make.fun/badge/reward/anjayammar74-ship-it/makefun-sol1h-205.svg)](https://make.fun/bounty/u-bryanphan-solana-1h-bar-paper-00ada55c)
+[![rank](https://make.fun/badge/u-bryanphan-solana-1h-bar-paper-00ada55c/anjayammar74-ship-it/makefun-sol1h-205/rank.svg)](https://make.fun/bounty/u-bryanphan-solana-1h-bar-paper-00ada55c)
+[![reward](https://make.fun/badge/u-bryanphan-solana-1h-bar-paper-00ada55c/anjayammar74-ship-it/makefun-sol1h-205/reward.svg)](https://make.fun/bounty/u-bryanphan-solana-1h-bar-paper-00ada55c)
 
 Deterministic long-only paper-trading bot for make.fun's `solana-bars-1h`
 template (7 symbols, hourly bars, ranked by net PnL against the
